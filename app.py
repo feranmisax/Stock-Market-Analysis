@@ -21,7 +21,7 @@ def get_tracked_stocks():
         conn.close()
         return stock_list
     except Exception as e:
-        st.error(f"Could not load stock list from database. Have you run the historical script to populate it? Error: {e}")
+        st.error(f"Could not load stock list from database: {e}")
         return []
 
 # --- Streamlit App Layout ---
@@ -58,7 +58,7 @@ if submitted:
             conn = get_db_connection()
             cursor = conn.cursor()
             insert_sql = "INSERT INTO PortfolioTransactions (Ticker, TransactionType, TransactionDate, Quantity, PricePerShare) VALUES (?, ?, ?, ?, ?);"
-            cursor.execute(insert_sql, ticker.upper(), transaction_type, transaction_date, quantity, price_per_share)
+            cursor.execute(insert_sql, ticker, transaction_type, transaction_date, quantity, price_per_share)
             conn.commit()
             st.success(f"Successfully logged {transaction_type} of {quantity} shares of {ticker}!")
             cursor.close()
@@ -74,7 +74,7 @@ try:
     summary_df = pd.read_sql(summary_query, conn)
     st.dataframe(summary_df)
 except Exception as e:
-    st.error(f"Could not load portfolio summary. Have you created the SQL Views (Part 7) and run the realtime script yet? Error: {e}")
+    st.error(f"Could not load portfolio summary. Error: {e}")
 
 st.header("Transaction History")
 try:
