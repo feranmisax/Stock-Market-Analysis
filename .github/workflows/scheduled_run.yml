@@ -22,7 +22,7 @@ jobs:
         run: pip install -r requirements.txt
       - name: Run Historical Script (Nightly)
         if: github.event.schedule == '0 23 * * *'
-        run: python ingest_prices.py --mode historical
+        run: python prices.py --mode historical
       - name: Run Real-time Script (Frequent)
         if: github.event.schedule == '*/15 * * * 1-5'
-        run: python ingest_prices.py --mode realtime
+        run: python prices.py --mode realtime
